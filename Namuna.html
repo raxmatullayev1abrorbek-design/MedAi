@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeafKIT | Demo Stage 2</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'], display: ['Space Grotesk', 'sans-serif'] },
+                    colors: { brand: { dark: '#0f172a', primary: '#3b82f6', accent: '#14b8a6', purple: '#8b5cf6' } },
+                    animation: { 'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite' }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0f172a;
+            color: #f1f5f9;
+        }
+
+        .glass-card {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.01) 100%);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .chat-msg {
+            animation: fadeIn 0.3s forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .typing-dot {
+            animation: typing 1.4s infinite ease-in-out both;
+        }
+
+        .typing-dot:nth-child(1) {
+            animation-delay: -0.32s;
+        }
+
+        .typing-dot:nth-child(2) {
+            animation-delay: -0.16s;
+        }
+
+        @keyframes typing {
+            0%, 80%, 100% {
+                transform: scale(0);
+            }
+
+            40% {
+                transform: scale(1);
+            }
+        }
+
+        .prose p {
+            margin-bottom: 0.5rem;
+        }
+
+        .log-entry {
+            font-size: 0.75rem;
+            padding: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .log-entry:last-child {
+            border-bottom: none;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+        }
+    </style>
+</head>
+
+<body class="font-sans antialiased overflow-x-hidden selection:bg-brand-accent selection:text-brand-dark">
+
+    <nav class="w-full py-6 border-b border-white/5 bg-brand-dark/80 backdrop-blur-md sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 flex justify-between items-center">
+            <!-- 1. ССЫЛКА НАЗАД -> INDEX.HTML -->
+            <a href=index.html class="flex items-center gap-2 group">
+                <i class="ph-bold ph-arrow-left text-brand-accent group-hover:-translate-x-1 transition-transform"></i>
+                <span class="font-display font-bold text-xl">Назад к Deaf<span
+                        class="text-brand-accent">KIT</span></span>
+            </a>
+            <div class="text-xs font-mono text-slate-500 border border-white/10 px-3 py-1 rounded-full">AI500: STAGE 2
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-5xl mx-auto px-4 py-12 space-y-16">
+
+        <!-- 1. VIDEO DEMO -->
+        <section>
+            <div class="text-center mb-8">
+                <h1 class="text-4xl md:text-5xl font-display font-bold mb-4">Демонстрация Решения</h1>
+                <p class="text-slate-400 max-w-2xl mx-auto">Посмотрите, как DeafKIT преодолевает барьеры общения в
+                    реальном времени.</p>
+            </div>
+
+            <!-- БЛОК ВИДЕО -->
+            <div class="max-w-4xl mx-auto">
+                <div
+                    class="relative aspect-video w-full rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-black">
+                    <!-- 
+                        ВСТАВЛЕН ОФИЦИАЛЬНЫЙ КОД EMBED ОТ YOUTUBE 
+                        Добавлены классы w-full h-full для адаптивности вместо width="560" height="315"
+                    -->
+                    <iframe 
+                        class="w-full h-full"
+                        src="https://www.youtube.com/embed/pStpJhU17fk?si=nVqjS9CKLh0X9tA7" 
+                        title="YouTube video player" 
+                        frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                        referrerpolicy="strict-origin-when-cross-origin" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+                
+                <!-- Запасная кнопка осталась на случай блокировок провайдером -->
+                <div class="mt-4 text-center">
+                    <p class="text-xs text-slate-500 mb-2">Если видео не загружается, нажмите здесь:</p>
+                    <a href="https://youtu.be/pStpJhU17fk" target="_blank" 
+                       class="inline-flex items-center gap-2 text-sm text-brand-accent hover:text-white transition-colors border-b border-brand-accent/30 hover:border-brand-accent">
+                        <i class="ph-fill ph-youtube-logo"></i> Открыть видео на YouTube
+                    </a>
+                </div>
+            </div>
+
+            <!-- 2. ГЛАВНАЯ КНОПКА -> PROGRAM.HTML -->
+            <div class="flex justify-center mt-10">
+                <a href="synergyhub.uz"
+                    class="group relative px-8 py-4 bg-gradient-to-r from-brand-accent to-teal-500 text-brand-dark font-bold text-lg rounded-full shadow-[0_0_40px_rgba(20,184,166,0.4)] hover:shadow-[0_0_60px_rgba(20,184,166,0.6)] transition-all hover:-translate-y-1 flex items-center gap-3 overflow-hidden">
+                    <span
+                        class="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></span>
+                    <span class="relative">Перейти на сайт проекта</span>
+                    <i class="ph-bold ph-arrow-right relative group-hover:translate-x-1 transition-transform"></i>
+                </a>
+            </div>
+        </section>
+
+        <!-- 2. PROJECT INFO -->
+        <section class="grid md:grid-cols-2 gap-8">
+            <div class="glass-card p-8 rounded-2xl flex flex-col h-full">
+                <h3 class="text-xl font-display font-bold text-white mb-4 flex items-center gap-2">
+                    <i class="ph-fill ph-target text-red-400"></i> Проблема и Решение
+                </h3>
+                <div class="space-y-4 text-sm text-slate-300 leading-relaxed flex-grow">
+                    <p>
+                        <strong class="text-white">Проблема (Этап 1):</strong> Социальная изоляция 70 млн людей с
+                        нарушениями слуха. Отсутствие доступного способа коммуникации в банках, больницах и
+                        госучреждениях без живого переводчика.
+                    </p>
+                    <p>
+                        <strong class="text-white">Решение DeafKIT:</strong> Мобильное приложение с функцией
+                        двустороннего перевода. Мы переводим жесты в текст для слышащих, и речь в текст (в будущем — в
+                        3D-аватар) для глухих. Это создает "цифровой мост" для общения 24/7.
+                    </p>
+                </div>
+            </div>
+
+            <div class="glass-card p-8 rounded-2xl flex flex-col h-full">
+                <h3 class="text-xl font-display font-bold text-white mb-4 flex items-center gap-2">
+                    <i class="ph-fill ph-brain text-brand-accent"></i> Роль ИИ
+                </h3>
+                <div class="space-y-4 text-sm text-slate-300 leading-relaxed mb-6">
+                    <p>Искусственный интеллект — ядро нашего проекта:</p>
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li><strong class="text-brand-accent">Computer Vision (MediaPipe):</strong> Отслеживает 21
+                            ключевую точку на руке в 3D-пространстве.</li>
+                        <li><strong class="text-brand-accent">Machine Learning (Random Forest):</strong> Классифицирует
+                            жесты на основе координат с точностью ~90%.</li>
+                        <li><strong class="text-brand-accent">NLP:</strong> Корректирует структуру предложений для
+                            естественности.</li>
+                    </ul>
+                </div>
+
+                <!-- ВТОРАЯ КНОПКА (ДУБЛЬ) -> PROGRAM.HTML -->
+                <a href="synergyhub.uz"
+                    class="mt-auto w-full py-3 bg-white/10 hover:bg-white/20 text-white font-bold rounded-xl transition-all border border-white/10 flex items-center justify-center gap-2">
+                    Открыть Web-версию
+                    <i class="ph-bold ph-arrow-up-right"></i>
+                </a>
+            </div>
+        </section>
+
+        <!-- 3. AI CHATBOT & LOGS -->
+        <section>
+            <div class="text-center mb-8">
+                <h2 class="text-2xl font-display font-bold mb-2">Умный Ассистент & API Логи</h2>
+                <div class="flex justify-center gap-2">
+                    <span class="px-2 py-1 bg-white/5 rounded text-xs text-green-400 font-mono">GEMINI 2.5 FLASH</span>
+                    <span class="px-2 py-1 bg-white/5 rounded text-xs text-blue-400 font-mono">SMART KNOWLEDGE
+                        BASE</span>
+                </div>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-8 h-[600px]">
+
+                <!-- Chat Interface -->
+                <div class="glass-card rounded-2xl overflow-hidden flex flex-col h-full border border-white/10">
+                    <div class="p-3 border-b border-white/10 bg-white/5 flex items-center justify-between">
+                        <span class="font-bold text-sm flex items-center gap-2"><i class="ph-fill ph-sparkle text-brand-accent"></i> DeafKIT AI</span>
+                        <span id="ai-status" class="text-[10px] text-slate-400 flex items-center gap-1"></span>
+                    </div>
+
+                    <div id="chat-box" class="flex-1 p-3 overflow-y-auto space-y-3 font-sm text-xs scroll-smooth">
+                        <div class="flex gap-2">
+                            <div class="w-6 h-6 rounded-full bg-brand-accent/20 flex items-center justify-center text-brand-accent flex-shrink-0"><i class="ph-fill ph-robot"></i></div>
+                            <div class="bg-white/10 p-2 rounded-xl rounded-tl-none max-w-[90%] border border-white/5">
+                                Привет! Я DeafKIT AI (Gemini 2.5 Flash). Задавай мне любые вопросы!
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="px-3 py-2 border-t border-white/10 bg-white/5">
+                        <div class="flex flex-wrap gap-1.5 mb-2">
+                            <span class="text-[9px] text-slate-500 mr-1">Быстрые вопросы:</span>
+                            <button onclick="askQuestion('Что такое DeafKIT?')" class="text-[9px] text-slate-400 hover:text-brand-accent transition-colors px-1.5 py-0.5 rounded hover:bg-white/5">
+                                Что такое DeafKIT?
+                            </button>
+                            <span class="text-[9px] text-slate-600">•</span>
+                            <button onclick="askQuestion('Как работает распознавание жестов?')" class="text-[9px] text-slate-400 hover:text-brand-accent transition-colors px-1.5 py-0.5 rounded hover:bg-white/5">
+                                Как работает?
+                            </button>
+                            <span class="text-[9px] text-slate-600">•</span>
+                            <button onclick="askQuestion('Как использовать программу?')" class="text-[9px] text-slate-400 hover:text-brand-accent transition-colors px-1.5 py-0.5 rounded hover:bg-white/5">
+                                Как использовать?
+                            </button>
+                            <span class="text-[9px] text-slate-600">•</span>
+                            <button onclick="askQuestion('Какие технологии используются?')" class="text-[9px] text-slate-400 hover:text-brand-accent transition-colors px-1.5 py-0.5 rounded hover:bg-white/5">
+                                Технологии
+                            </button>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <input type="text" id="user-input" placeholder="Задайте вопрос..." class="w-full bg-black/30 border border-white/10 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-brand-accent/50 transition-all" onkeypress="if(event.key === 'Enter') sendMessage()">
+                            <button onclick="sendMessage()" id="send-btn" class="p-2 bg-brand-accent hover:bg-teal-400 text-brand-dark rounded-lg transition-colors"><i class="ph-bold ph-paper-plane-right"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- API Log Visualization -->
+                <div class="glass-card rounded-2xl p-6 flex flex-col h-full border border-white/10">
+                    <div class="flex items-center justify-between mb-4 border-b border-white/10 pb-4">
+                        <h4 class="font-bold flex items-center gap-2 text-white"><i
+                                class="ph-bold ph-terminal-window text-blue-400"></i> System Logs (Full)</h4>
+                        <div class="flex gap-2">
+                            <span class="text-[10px] font-mono bg-green-500/10 text-green-400 px-2 py-1 rounded">200
+                                OK</span>
+                            <span
+                                class="text-[10px] font-mono bg-blue-500/10 text-blue-400 px-2 py-1 rounded">JSON</span>
+                        </div>
+                    </div>
+
+                    <div id="api-log" class="flex-1 overflow-y-auto font-mono text-xs space-y-2 pr-2">
+                        <div class="text-slate-600 italic text-center mt-20">// Ожидание запроса... <br> История
+                            запросов к API будет отображена здесь.</div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // --- КОНФИГУРАЦИЯ ---
+        // Вставьте ваши API ключи в этот массив.
+        // Ключи будут использоваться по порядку. При ошибке (например, 429 или невалидный ключ) 
+        // система автоматически переключится на следующий ключ в массиве.
+        const API_KEYS = [
+            'AIzaSyAl7tAadU1k1OTPyhFNVzU4oKZlMV6QJzM',
+            'AIzaSyCVXDEL2pjjIHER1FkuLS-bUoGNTXbFd6Q',
+            'AIzaSyC_mobr12XOGkQB11GNuavXClAevRYpsOQ',
+            'AIzaSyB1z20_KJy6QteryJbisoha1txnl6KgrbI',
+            'AIzaSyBZomvVucmEFvAIptu3KdbCcylSr55yhk0',
+            'AIzaSyCrWiCJ5V-KjvjifwyGOe96MOzCnFNfKu0',
+            'AIzaSyDJ9deZ6m9gaoPh1nOitj0RXRgnuJhFR2A',
+            'AIzaSyA7SObVAPTX9Y85Oza6Vj_o5use4XLFcns',
+            'AIzaSyABCisI0CqVNvFGEPsHKCVYylwpKABPDpc',
+            'AIzaSyABCisI0CqVNvFGEPsHKCVYylwpKABPDpc',
+            'AIzaSyBIA-NWZJgt0jLFTOH3DnCZYK2eO88IWgw',
+            'AIzaSyBRsDovODyU_XzzO0sdEVFAJTe8K9ahTew',
+            'AIzaSyByneQCySrQ2S-wvyrHCTkJxxY5-eT2_R4',
+            'AIzaSyBopHqZSuVP_gTnQUYd265xTrnymqQdQzk',
+            'AIzaSyC0dJ8amjyZYo0AyRfWT1urO-KJNdWrlPQ'
+        ];
+        let currentKeyIndex = 0; // Начинаем с первого ключа
+        // --------------------
+
+        window.onload = () => {
+            const statusEl = document.getElementById('ai-status');
+            // Убрана информация о количестве ключей
+            statusEl.innerHTML = `<span class="w-1.5 h-1.5 bg-green-400 rounded-full animate-pulse"></span> Gemini 2.5 Flash`;
+            statusEl.className = "text-[10px] text-green-400 flex items-center gap-1";
+        };
+
+        const MOCK_DB = [
+            // Приветствия
+            { keywords: ["привет", "здравствуй", "добрый день", "добрый вечер", "доброе утро", "hi", "hello"], answer: "Привет! Я DeafKIT AI, ваш помощник. Могу ответить на любые вопросы! Чем могу помочь?" },
+            
+            // О DeafKIT
+            { keywords: ["как работает deafkit", "что такое deafkit", "расскажи о deafkit", "объясни deafkit"], answer: "DeafKIT - это система распознавания жестового языка в реальном времени. Я использую камеру и нейросети для распознавания жестов и перевода их в текст." },
+            { keywords: ["жесты", "жестовый язык", "распознавание", "жест"], answer: "Система распознает жесты русского жестового языка (РЖЯ) с помощью компьютерного зрения и машинного обучения. Распознанные жесты переводятся в текст в реальном времени." },
+            { keywords: ["настройки", "настроить", "конфигурация", "параметры"], answer: "Настройки системы можно изменить в конфигурационных файлах. Основные параметры: модель распознавания (Random Forest), порог уверенности, размер кадра." },
+            { keywords: ["камера", "видео", "видеопоток", "камера не работает"], answer: "Система использует веб-камеру для захвата видео в реальном времени. Видеопоток обрабатывается кадр за кадром для распознавания жестов." },
+            { keywords: ["модель", "алгоритм", "машинное обучение"], answer: "DeafKIT использует модель Random Forest для классификации жестов. Это алгоритм машинного обучения, который анализирует признаки жестов и определяет их значение." },
+            { keywords: ["язык", "русский", "ржя"], answer: "Система поддерживает распознавание русского жестового языка (РЖЯ). Распознанные жесты переводятся в русский текст." },
+            
+            // Общие вопросы - История и культура
+            { keywords: ["пушкин", "александр пушкин"], answer: "Александр Сергеевич Пушкин (1799-1837) - великий русский поэт, драматург и прозаик, основоположник современного русского литературного языка. Автор произведений: 'Евгений Онегин', 'Капитанская дочка', 'Руслан и Людмила', множество стихотворений и сказок. Считается одним из величайших поэтов в мировой литературе." },
+            { keywords: ["толстой", "лев толстой"], answer: "Лев Николаевич Толстой (1828-1910) - великий русский писатель, автор романов 'Война и мир', 'Анна Каренина', 'Воскресение'. Один из наиболее известных русских писателей в мире." },
+            { keywords: ["достоевский", "фёдор достоевский"], answer: "Фёдор Михайлович Достоевский (1821-1881) - великий русский писатель, автор романов 'Преступление и наказание', 'Идиот', 'Братья Карамазовы', 'Бесы'. Классик мировой литературы." },
+            
+            // Использование программы
+            { keywords: ["как использовать", "как пользоваться", "как работать", "инструкция", "руководство"], answer: "Для использования DeafKIT:\n1. Убедитесь, что камера подключена и разрешена в браузере\n2. Начните показывать жесты перед камерой\n3. Распознанный текст будет автоматически появляться в разделе 'Живой Перевод'\n4. Используйте чат DeafKIT AI для вопросов и помощи\n\nСистема работает в реальном времени - просто показывайте жесты, и они будут переводиться в текст!" },
+            
+            // Математика
+            { keywords: ["2+2", "сколько будет", "посчитай", "вычисли", "реши"], answer: null }, // Специальная обработка
+            
+            // Общие вопросы
+            { keywords: ["помощь", "помоги", "что ты умеешь", "что можешь", "функции"], answer: "Я могу ответить на любые вопросы! О DeafKIT, общие знания, история, наука, культура, технологии и многое другое. Просто спросите!" },
+            { keywords: ["спасибо", "благодарю", "thanks"], answer: "Пожалуйста! Рад помочь. Если возникнут еще вопросы - обращайтесь!" },
+            { keywords: ["пока", "до свидания", "выход", "bye"], answer: "До свидания! Удачи в использовании DeafKIT!" },
+            { keywords: ["ошибка", "не работает", "проблема", "баг"], answer: "Если возникла проблема, проверьте: подключение камеры, настройки системы, интернет-соединение. Для более детальной помощи опишите конкретную проблему." }
+        ];
+
+        function getMockAnswer(text) {
+            const t = text.toLowerCase().trim();
+            if (!t) return "Пожалуйста, задайте вопрос!";
+            
+            // Обработка математических выражений
+            const mathPattern = /(\d+[\+\-\*\/]\d+|\d+\s*[\+\-\*\/]\s*\d+)/;
+            const mathMatch = text.match(mathPattern);
+            if (mathMatch || t.includes("сколько будет") || t.includes("посчитай") || t.includes("вычисли") || t.includes("реши")) {
+                try {
+                    // Безопасное вычисление математических выражений
+                    let expression = mathMatch ? mathMatch[0].replace(/\s+/g, '') : text.replace(/[^\d\+\-\*\/\(\)\.\s]/g, '').trim();
+                    
+                    // Удаляем все, кроме цифр и операторов
+                    expression = expression.replace(/[^\d\+\-\*\/\(\)\.]/g, '');
+                    
+                    if (expression && /^[\d\+\-\*\/\(\)\.\s]+$/.test(expression)) {
+                        // Безопасное вычисление только простых выражений
+                        const result = Function('"use strict"; return (' + expression + ')')();
+                        if (!isNaN(result) && isFinite(result)) {
+                            return `**Результат: ${result}**\n\n*Вычислено локально. Для сложных математических задач нужен доступ к AI сервису.*`;
+                        }
+                    }
+                } catch (e) {
+                    // Если не удалось вычислить, продолжаем обычную обработку
+                    console.warn("Ошибка вычисления:", e);
+                }
+            }
+            
+            // Ищем точное совпадение по ключевым словам
+            const match = MOCK_DB.find(item => item.keywords.some(keyword => t.includes(keyword)) && item.answer !== null);
+            if (match) return match.answer;
+            
+            // Анализ типа вопроса для более умных ответов
+            const questionWords = ["что", "как", "где", "когда", "почему", "зачем", "кто", "какой", "какая", "какое", "чем"];
+            const isQuestion = questionWords.some(word => t.startsWith(word) || t.includes(" " + word + " ")) || t.includes("?");
+            
+            // Вопросы типа "кто такой X"
+            if (t.startsWith("кто такой") || t.startsWith("кто такая") || t.startsWith("кто такое")) {
+                const name = t.replace(/^(кто такой|кто такая|кто такое)\s+/i, "").trim();
+                if (name) {
+                    return `К сожалению, сейчас нет подключения к AI сервису для получения информации о "${name}". Попробуйте позже, когда подключение восстановится. Я могу ответить на вопросы о DeafKIT, истории, культуре и других темах, когда AI сервис доступен.`;
+                }
+            }
+            
+            // Вопросы типа "как использовать программу"
+            if (t.includes("как использовать") || t.includes("как пользоваться") || t.includes("как работать")) {
+                if (t.includes("программ") || t.includes("приложени") || t.includes("deafkit")) {
+                    return "Для использования DeafKIT:\n1. Убедитесь, что камера подключена и разрешена в браузере\n2. Начните показывать жесты перед камерой\n3. Распознанный текст будет автоматически появляться в разделе 'Живой Перевод'\n4. Используйте чат DeafKIT AI для вопросов и помощи\n\nСистема работает в реальном времени - просто показывайте жесты!";
+                }
+            }
+            
+            // Вопросы о DeafKIT
+            const deafkitKeywords = ["deafkit", "жест", "камера", "настройка", "распознавание", "модель", "язык", "текст"];
+            const hasDeafkitContext = deafkitKeywords.some(keyword => t.includes(keyword));
+            
+            if (hasDeafkitContext) {
+                if (t.includes("жест")) {
+                    return "Жесты распознаются с помощью камеры и нейросетей. Система анализирует движения рук и переводит их в текст на русском языке.";
+                } else if (t.includes("камера")) {
+                    return "Система использует веб-камеру для захвата видео. Убедитесь, что камера подключена и разрешена в браузере.";
+                } else if (t.includes("настройка")) {
+                    return "Настройки можно изменить в конфигурационных файлах. Основные параметры включают модель распознавания, порог уверенности и размер кадра.";
+                } else if (t.includes("распознавание")) {
+                    return "Распознавание жестов происходит в реальном времени. Система анализирует каждый кадр видео и определяет жесты с помощью модели Random Forest.";
+                } else if (t.includes("модель")) {
+                    return "DeafKIT использует модель Random Forest для классификации жестов. Это алгоритм машинного обучения, который анализирует признаки жестов.";
+                }
+            }
+            
+            // Общие вопросы
+            if (isQuestion) {
+                if (t.length < 20) {
+                    return "Можете уточнить ваш вопрос? Я могу ответить на вопросы о DeafKIT, общие знания, историю, культуру, науку и многое другое!";
+                } else {
+                    // Пытаемся дать полезный ответ
+                    if (t.includes("почему") || t.includes("зачем")) {
+                        if (t.includes("deafkit") || t.includes("программ")) {
+                            return "DeafKIT создан для помощи людям с нарушениями слуха в общении. Система переводит жестовый язык в текст в реальном времени, что делает общение более доступным.";
+                        } else {
+                            return "К сожалению, для ответа на этот вопрос нужен доступ к AI сервису. Попробуйте позже, когда подключение восстановится.";
+                        }
+                    } else if (t.includes("что") && (t.includes("делать") || t.includes("нужно"))) {
+                        return "Для работы с DeafKIT нужно: подключить камеру, разрешить доступ к камере в браузере, и начать показывать жесты. Система автоматически распознает жесты и переведет их в текст.";
+                    } else {
+                        return "Спасибо за ваш вопрос! К сожалению, сейчас нет подключения к AI сервису для детального ответа. Попробуйте позже, когда подключение восстановится. Я могу ответить на любые вопросы, когда AI сервис доступен - о DeafKIT, общие знания, историю, культуру и многое другое!";
+                    }
+                }
+            }
+            
+            // Для утверждений или коротких фраз
+            return "Понял вас! Задавайте вопросы - я могу ответить на любые темы: о DeafKIT, общие знания, история, культура, наука и многое другое!";
+        }
+
+        async function sendMessage() {
+            const input = document.getElementById('user-input');
+            const sendBtn = document.getElementById('send-btn');
+            const text = input.value.trim();
+            
+            if(!text) return;
+            
+            if (API_KEYS.length === 0 || API_KEYS[currentKeyIndex].startsWith('ВСТАВЬТЕ_ВАШ')) {
+                const reply = "⛔ **Не настроены API ключи.** Пожалуйста, замените заглушки в массиве `API_KEYS` в файле `demo.html` на ваши реальные ключи Google Gemini.";
+                addMsg('user', text);
+                addMsg('bot', reply);
+                logToPanel('Request', text);
+                logToPanel('Info', 'API keys not configured.');
+                return;
+            }
+
+            if (document.getElementById('api-log').innerText.includes('Ожидание')) {
+                document.getElementById('api-log').innerHTML = '';
+            }
+            
+            addMsg('user', text);
+            input.value = '';
+            input.disabled = true;
+            sendBtn.disabled = true;
+
+            const loadingId = addLoading();
+            let reply = "";
+            let attemptSuccessful = false;
+            
+            // Массив моделей для попыток (от самой новой и быстрой к более старой)
+            const models = [
+                'gemini-2.5-flash',
+                'gemini-1.5-flash-latest',
+                'gemini-1.5-flash',
+                'gemini-2.0-flash-exp', // Оставляем на случай, если этот эксклюзивный доступ еще работает
+                'gemini-2.0-flash'
+            ];
+            
+            // Переменные для механизма Failover
+            let keyAttemptIndex = currentKeyIndex;
+            let lastKnownGoodKeyIndex = currentKeyIndex;
+
+
+            // --- ОСНОВНОЙ ЦИКЛ FAILOVER ---
+            // Пытаемся использовать все доступные ключи, начиная с текущего
+            while (keyAttemptIndex < API_KEYS.length) {
+                const currentKey = API_KEYS[keyAttemptIndex];
+                
+                // Если ключ является заглушкой, пропускаем его
+                if (currentKey.startsWith('ВСТАВЬТЕ_ВАШ')) {
+                     keyAttemptIndex++;
+                     continue;
+                }
+
+                logToPanel('Info', `Попытка с ключом №${keyAttemptIndex + 1}/${API_KEYS.length}`);
+
+                try {
+                    const systemPrompt = `Ты - универсальный AI-ассистент. Ты можешь отвечать на ЛЮБЫЕ вопросы пользователей на русском языке.
+
+О приложении DeafKIT (если спрашивают):
+DeafKIT - это система распознавания жестового языка в реальном времени, которая:
+- Распознает жесты русского жестового языка (РЖЯ) с помощью компьютерного зрения
+- Переводит жесты в текст в реальном времени
+- Использует модели машинного обучения (Random Forest) для классификации жестов
+- Работает через веб-камеру для захвата видео
+
+ТВОЯ ГЛАВНАЯ ЗАДАЧА:
+- Отвечай на ЛЮБЫЕ вопросы пользователей: общие знания, история, наука, культура, технологии и т.д.
+- Если вопрос о DeafKIT - дай подробный ответ о системе
+- Если вопрос общий (например, "кто такой Пушкин?", "как использовать программу?") - дай полный и полезный ответ
+- Всегда отвечай на русском языке
+- Будь дружелюбным, информативным и полезным
+- Используй понятный язык
+- Если не знаешь точного ответа, предложи общую информацию
+
+Вопрос пользователя: ${text}
+
+Дай подробный и полезный ответ:`;
+
+                    let response = null;
+                    let lastModelError = null;
+                    
+                    // Пробуем каждую модель с текущим ключом
+                    for (const model of models) {
+                        const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${currentKey}`;
+                        
+                        try {
+                            console.log(`Попытка: ключ №${keyAttemptIndex + 1}, модель: ${model}`);
+                            
+                            const controller = new AbortController();
+                            const timeoutId = setTimeout(() => controller.abort(), 15000); // Таймаут 15 секунд
+
+                            response = await fetch(url, {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify({
+                                    contents: [{ 
+                                        parts: [{ text: systemPrompt }] 
+                                    }],
+                                    generationConfig: {
+                                        temperature: 0.7,
+                                        topK: 40,
+                                        topP: 0.95,
+                                        maxOutputTokens: 1024,
+                                    }
+                                }),
+                                signal: controller.signal
+                            });
+                            
+                            clearTimeout(timeoutId);
+                            
+                            // Если получили успешный ответ (200-299), выходим из цикла моделей
+                            if (response.ok) {
+                                break;
+                            } else if (response.status === 404) {
+                                // Модель не найдена (404), пробуем следующую модель с тем же ключом
+                                console.warn(`Модель ${model} не найдена. Пробую следующую.`);
+                                lastModelError = response;
+                                continue; 
+                            } else {
+                                // Другая ошибка (400, 401, 403, 429, 5xx) - этот ключ не работает или превышен лимит
+                                throw response;
+                            }
+                        } catch (err) {
+                            if (err.name === 'AbortError') {
+                                // Если таймаут, считаем ошибкой ключа и идем к следующему
+                                throw new Error("Timeout occurred (15s)"); 
+                            }
+                            
+                            // Если это ответ Fetch, бросаем его для обработки в основном try/catch
+                            if (err.status) throw err;
+                            
+                            // Если это сетевая ошибка
+                            throw err;
+                        }
+                    }
+                    
+                    // Если мы вышли из цикла моделей, и response.ok, значит, ответ получен
+                    if (response && response.ok) {
+                        const data = await response.json();
+                        
+                        if (data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0].text) {
+                            reply = data.candidates[0].content.parts[0].text.trim();
+                            
+                            if (!reply) {
+                                console.warn("Empty response from API, trying next key.");
+                                logToPanel('Info', 'Empty response from API');
+                                keyAttemptIndex++;
+                                continue; // Пробуем следующий ключ
+                            }
+                            
+                            // УСПЕХ: Обновляем индекс активного ключа
+                            currentKeyIndex = keyAttemptIndex;
+                            lastKnownGoodKeyIndex = currentKeyIndex;
+                            attemptSuccessful = true;
+                            logToPanel('Info', `УСПЕХ: Использован ключ №${currentKeyIndex + 1} с моделью ${models[0]}`);
+                            break; // Выход из основного цикла Failover
+                        } else {
+                            // Неожиданная структура, считаем ошибкой и пробуем следующий ключ
+                            console.error("Unexpected API response structure:", data);
+                            logToPanel('Info', 'Unexpected API response structure, trying next key.');
+                            keyAttemptIndex++;
+                            continue;
+                        }
+                    } else if (lastModelError) {
+                        // Все модели с этим ключом вернули 404 - пробуем следующий ключ
+                        keyAttemptIndex++;
+                        continue;
+                    } else {
+                        // Это должно быть обработано ниже, но на всякий случай
+                        throw new Error("No successful response from any model.");
+                    }
+
+                } catch (error) {
+                    console.error(`Error with Key #${keyAttemptIndex + 1}:`, error);
+                    
+                    let isPermanentKeyError = false;
+
+                    if (error.status) {
+                        // Ошибка, полученная от сервера Google (response.status)
+                        const errorStatus = error.status;
+                        const errData = await error.json().catch(() => ({}));
+                        const errorMsg = errData.error?.message || `HTTP ${errorStatus}`;
+
+                        logToPanel('Info', `Key #${keyAttemptIndex + 1} API Error (${errorStatus}): ${errorMsg}`);
+                        
+                        if (errorStatus === 400 || errorStatus === 401 || errorStatus === 403) {
+                            // 400 (невалидный запрос/API ключ), 401 (не авторизован), 403 (доступ запрещен/невалидный API ключ)
+                            isPermanentKeyError = true;
+                            logToPanel('Info', 'Permanent Key Error (40x). Switching key.');
+                        } else if (errorStatus === 429) {
+                            // 429 Too Many Requests (превышен лимит)
+                            isPermanentKeyError = true;
+                            logToPanel('Info', 'Rate Limit Exceeded (429). Switching key.');
+                        } else if (errorStatus >= 500) {
+                            // 5xx Server Error - может быть временной, но лучше переключиться
+                            isPermanentKeyError = true; 
+                            logToPanel('Info', 'Server Error (50x). Switching key.');
+                        }
+                    } else if (error.name === 'AbortError') {
+                        // Таймаут
+                        logToPanel('Info', 'Timeout (15s). Switching key.');
+                        isPermanentKeyError = true; 
+                    } else if (error.message && (error.message.includes('Failed to fetch') || error.message.includes('NetworkError'))) {
+                        // Сетевая ошибка (CORS/нет интернета)
+                        logToPanel('Info', 'Network/CORS Error. Stopping failover.');
+                        reply = "🌐 **Проблема с подключением к интернету или CORS.**\n\n" + getMockAnswer(text) + "\n\n*Проверьте интернет-соединение. Если проблема сохраняется, возможно, нужен прокси-сервер для API запросов.*";
+                        attemptSuccessful = true; // Завершаем цикл с ошибкой пользователя
+                        break;
+                    }
+
+                    // Если ошибка ключа или лимита, переходим к следующему ключу
+                    if (isPermanentKeyError) {
+                        keyAttemptIndex++;
+                    } else {
+                        // Для других типов ошибок (например, unexpected error) - останавливаем
+                        logToPanel('Info', 'Unknown Error. Stopping failover.');
+                        break;
+                    }
+                }
+            }
+            // --- КОНЕЦ ОСНОВНОГО ЦИКЛА FAILOVER ---
+
+            removeLoading(loadingId);
+            
+            if (!attemptSuccessful) {
+                // Если все ключи перепробованы и нет успеха
+                reply = "⚠️ **Ошибка подключения ко всем AI-сервисам.**\n\n" + getMockAnswer(text) + "\n\n*Перепробованы все ${API_KEYS.length} ключа. Используется локальная база знаний. Проверьте ваши API ключи и лимиты.*";
+                logToPanel('Info', 'All keys failed, using fallback.');
+            }
+
+            // Обновляем статус в интерфейсе
+            const statusEl = document.getElementById('ai-status');
+            // Убрана информация о количестве ключей
+            statusEl.innerHTML = `<span class="w-1.5 h-1.5 bg-green-400 rounded-full animate-pulse"></span> Gemini 2.5 Flash`;
+            
+            addMsg('bot', reply);
+            logToPanel('Request', text);
+            logToPanel('Response', reply);
+            
+            input.disabled = false;
+            sendBtn.disabled = false;
+            input.focus();
+        }
+
+        function addMsg(role, text) {
+            const box = document.getElementById('chat-box');
+            const isUser = role === 'user';
+            const html = `
+                <div class="flex gap-2 ${isUser ? 'justify-end' : ''} chat-msg">
+                    ${!isUser ? '<div class="w-6 h-6 rounded-full bg-brand-accent/20 flex items-center justify-center text-brand-accent flex-shrink-0"><i class="ph-fill ph-robot"></i></div>' : ''}
+                    <div class="${isUser ? 'bg-brand-primary text-white' : 'bg-white/10 text-slate-200'} p-2 rounded-xl max-w-[90%] prose prose-invert text-xs shadow-sm">
+                        ${isUser ? text : marked.parse(text)}
+                    </div>
+                </div>`;
+            box.insertAdjacentHTML('beforeend', html);
+            box.scrollTop = box.scrollHeight;
+        }
+
+        function addLoading() {
+            const box = document.getElementById('chat-box');
+            const id = 'loading-' + Date.now();
+            const html = `
+                <div id="${id}" class="flex gap-2 chat-msg">
+                    <div class="w-6 h-6 rounded-full bg-brand-accent/20 flex items-center justify-center text-brand-accent flex-shrink-0"><i class="ph-fill ph-robot"></i></div>
+                    <div class="bg-white/10 p-3 rounded-xl rounded-tl-none border border-white/5 flex gap-1 items-center h-8">
+                        <div class="w-1.5 h-1.5 bg-slate-400 rounded-full typing-dot"></div>
+                        <div class="w-1.5 h-1.5 bg-slate-400 rounded-full typing-dot"></div>
+                        <div class="w-1.5 h-1.5 bg-slate-400 rounded-full typing-dot"></div>
+                    </div>
+                </div>`;
+            box.insertAdjacentHTML('beforeend', html);
+            box.scrollTop = box.scrollHeight;
+            return id;
+        }
+
+        function removeLoading(id) {
+            const el = document.getElementById(id);
+            if(el) el.remove();
+        }
+
+        function logToPanel(type, text) {
+            const logBox = document.getElementById('api-log');
+            const time = new Date().toLocaleTimeString();
+            let isReq = type === 'Request';
+            let colorClass = isReq ? 'text-yellow-400' : 'text-brand-accent';
+            let label = isReq ? '📤 User Query' : '📥 AI Response';
+
+            if (type === 'Info') {
+                colorClass = 'text-slate-500';
+                label = 'ℹ️ System Info';
+            }
+
+            const cleanText = text.replace(/\*\*/g, '').replace(/__/g, '');
+
+            const html = `
+                <div class="log-entry">
+                    <div class="flex justify-between items-center mb-1">
+                        <span class="${colorClass} font-bold uppercase text-[10px] tracking-wider">
+                            ${label}
+                        </span>
+                        <span class="text-slate-500 text-[10px]">${time}</span>
+                    </div>
+                    <div class="text-slate-300 break-words leading-relaxed">
+                        ${type === 'Request' ? '"' + cleanText + '"' : cleanText}
+                    </div>
+                </div>
+            `;
+            logBox.insertAdjacentHTML('afterbegin', html);
+        }
+
+        // Функция для быстрого вопроса из горячих вопросов
+        function askQuestion(question) {
+            const input = document.getElementById('user-input');
+            if (input) {
+                input.value = question;
+                input.focus();
+                // Небольшая задержка для визуального эффекта, затем отправка
+                setTimeout(() => {
+                    sendMessage();
+                }, 100);
+            }
+        }
+    </script>
+</body>
+
+</html>

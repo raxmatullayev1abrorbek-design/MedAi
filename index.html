@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Our website is like a doctor that you helps you know about health" />
+  <meta name="key word" content="med, mediton, doctorai, aidoc, analiz, " />
+
+  <title>MeDAi| </title>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --card: #ffffff;
+      --border: #e5edf5;
+      --primary: #001aff;
+      --primary-dark: #00439b;
+      --accent: #008876;
+      --text: #000000;
+      --muted: #434c58;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 20% 20%, rgba(47,123,229,0.08), transparent 25%),
+                  radial-gradient(circle at 80% 0%, rgba(0,194,168,0.12), transparent 22%),
+                  var(--bg);
+      color: var(--text);
+    }
+    a { color: inherit; text-decoration: none; }
+    .page { max-width: 1200px; margin: 0 auto; padding: 36px 18px 60px; }
+    .hero {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 28px;
+      align-items: center;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 32px;
+      box-shadow: 0 18px 45px rgba(28, 77, 134, 0.12);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(47,123,229,0.1);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 12px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(47,123,229,0.15);
+    }
+    .hero h1 {
+      margin: 12px 0 8px;
+      font-size: clamp(28px, 4vw, 36px);
+      line-height: 1.2;
+    }
+    .hero p { margin: 0; color: var(--muted); line-height: 1.6; }
+    .cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      border-radius: 14px; padding: 12px 18px; font-weight: 700;
+      border: 1px solid transparent; cursor: pointer; transition: all .2s ease;
+    }
+    .btn-primary { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: #fff; box-shadow: 0 10px 25px rgba(47,123,229,0.35); }
+    .btn-primary:hover { transform: translateY(-1px); }
+    .btn-ghost { background: #f1f6fd; color: var(--primary); border-color: var(--border); }
+    .stats { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 22px; }
+    .stat {
+      flex: 1 1 160px;
+      background: #f7fbff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .stat strong { color: var(--text); font-size: 17px; display: block; }
+    .section-title { margin: 32px 0 14px; font-size: 20px; font-weight: 700; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 10px 25px rgba(15,34,58,0.05);
+    }
+    .card h3 { margin: 0 0 6px; font-size: 16px; }
+    .card p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+    .chat-layout {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
+      align-items: start;
+      margin-top: 16px;
+    }
+    .chat-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      box-shadow: 0 18px 40px rgba(15,34,58,0.08);
+      display: flex; flex-direction: column;
+      height: 70vh;
+      overflow: hidden;
+    }
+    .chat-head {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+      background: linear-gradient(120deg, rgba(47,123,229,0.08), rgba(0,194,168,0.08));
+    }
+    .chip { font-size: 12px; color: var(--primary); background: rgba(47,123,229,0.12); padding: 6px 10px; border-radius: 999px; border: 1px solid rgba(47,123,229,0.18); }
+    #messages {
+      flex: 1;
+      padding: 16px;
+      overflow-y: auto;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    #messages::-webkit-scrollbar { width: 8px; }
+    #messages::-webkit-scrollbar-thumb { background: #d7e3f3; border-radius: 4px; }
+    .bubble {
+      padding: 12px 14px;
+      border-radius: 16px;
+      max-width: 78%;
+      font-size: 14px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      box-shadow: 0 8px 18px rgba(17, 37, 66, 0.07);
+    }
+    .bot { align-self: flex-start; background: #f5f9ff; border: 1px solid #e2ebf7; }
+    .user { align-self: flex-end; background: linear-gradient(135deg, var(--primary), #4ca8ff); color: #fff; }
+    .error { align-self: center; background: #fff8e6; border: 1px solid #ffdd9b; color: #9a6b00; }
+    .typing {
+      display: inline-flex; gap: 6px; padding: 10px 12px;
+      background: #f5f9ff; border: 1px solid #e2ebf7; border-radius: 14px;
+    }
+    .dot {
+      width: 8px; height: 8px; background: var(--primary);
+      border-radius: 50%; animation: bounce 1.2s infinite;
+    }
+    .dot:nth-child(2) { animation-delay: 0.15s; }
+    .dot:nth-child(3) { animation-delay: 0.3s; }
+    @keyframes bounce { 0%,80%,100%{transform:translateY(0); opacity:.4;} 40%{transform:translateY(-6px); opacity:1;} }
+    .input-bar {
+      padding: 12px 14px;
+      border-top: 1px solid var(--border);
+      background: #fafcff;
+      display: flex; gap: 10px; flex-wrap: wrap;
+    }
+    .quick { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+    .pill {
+      border: 1px solid var(--border);
+      background: #f4f8fe;
+      color: var(--primary);
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all .15s ease;
+    }
+    .pill:hover { border-color: rgba(47,123,229,0.5); background: #e8f1ff; }
+    input {
+      flex: 1; min-width: 200px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 14px;
+      outline: none;
+      transition: all .2s ease;
+    }
+    input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(47,123,229,0.15); }
+    button.send {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff; border: none; border-radius: 12px;
+      padding: 12px 16px; cursor: pointer;
+      font-weight: 700; box-shadow: 0 10px 25px rgba(47,123,229,0.35);
+      transition: transform .15s ease;
+    }
+    button.send:hover { transform: translateY(-1px); }
+    button:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+    .side {
+      display: grid; gap: 12px;
+    }
+    .side-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 12px 25px rgba(15,34,58,0.06);
+    }
+    .side-card h4 { margin: 0 0 6px; }
+    .side-card p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+    ul.clean { padding-left: 18px; margin: 8px 0 0; color: var(--muted); line-height: 1.5; }
+    @media (max-width: 768px) {
+      .chat-box { height: 75vh; }
+      .input-bar { flex-direction: column; }
+      .input-bar button.send { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <section class="hero">
+      <div>
+        <span class="badge">MeDAi</span>
+        <h1>MeDAi- bu tibiyot bo'yicha xamma savollaringizga javobberadi  </h1>
+        <p>Bu AI xozircha faqat O'zbekcha javobberadi chunki bu xali Sinov variantida</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="#chat">💬 Chatni boshlash</a>
+          <a class="btn btn-ghost" href="#how">Ko'proq ma'lumot</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><strong>24/7</strong> Doim onlayn yordam</div>
+          <div class="stat"><strong>O'zbekcha</strong>Tibbiyot bo‘yicha erkin savol bering</div>
+          <div class="stat"><strong>AI</strong>Doimo xizmatingizda</div>
+        </div>
+      </div>
+      <div class="card" style="border-radius: 18px; border:1px solid var(--border); box-shadow:0 12px 32px rgba(15,34,58,0.08);">
+        <h3 style="margin:0 0 6px;">Nega MedAI?</h3>
+        <p style="color:var(--muted); margin:0 0 10px;">Tezkor maslahatlar, oddiy til, umumiy ko'rsatmalar.</p>
+        <div class="grid" style="grid-template-columns: repeat(auto-fit,minmax(160px,1fr)); gap:10px;">
+          <div class="card" style="padding:12px; border-radius:12px;"><strong>Tez</strong><p>Soniyalarda javob.</p></div>
+          <div class="card" style="padding:12px; border-radius:12px;"><strong>Oson</strong><p>Murakkab terminlarsiz.</p></div>
+          <div class="card" style="padding:12px; border-radius:12px;"><strong>Xavfsiz</strong><p>Doza bermaydi.</p></div>
+          <div class="card" style="padding:12px; border-radius:12px;"><strong>Tayyor</strong><p>24/7 ishlaydi.</p></div>
+          <div class="card" style="padding:12px; border-radius:12px;"><strong>Diqqat</strong><p>Bu AI faqat tavsiya beradi.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <h2 class="section-title" id="how">Qanday ishlaydi?</h2>
+    <div class="grid" style="grid-template-columns: repeat(auto-fit,minmax(230px,1fr));">
+      <div class="card"><h3>1. Savol bering</h3><p>Symptom yoki holatingizni yozing.</p></div>
+      <div class="card"><h3>2. Javob oling</h3><p>AI umumiy tavsiyalar va ogohlantirish beradi.</p></div>
+      <div class="card"><h3>3. Tekshiring</h3><p>Jiddiy holatda shifokorga murojaat qiling.</p></div>
+    </div>
+
+    <h2 class="section-title" id="chat">Chat</h2>
+    <div class="chat-layout">
+      <div class="chat-box">
+        <div class="chat-head">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <img src="photo_5357592890399460769_x.jpg" alt="MeDAi Logo" style="width:28px; height:28px; object-fit:contain;">
+            <div>
+              <div style="font-weight:700;">MeDAi</div>
+              <div style="font-size:12px;color:var(--muted);"></div>
+            </div>
+          </div>
+          <span class="chip">Online</span>
+        </div>
+
+        <div id="messages">
+          <div class="bubble bot">
+            Assalomu alaykum! Men MedAI — tibbiy yordamchi. Savol yo‘llang: bosh og‘rig‘i, shamollash,va boshqalar. to'g'ri men uzun javoblarni uzun qilib chiqaribberaman erinmasdan o'qib chiqishingizni tafsiya beraman sizga foydam tegishiga ishonaman
+          </div>
+        </div>
+
+        <div class="input-bar">
+          <div class="quick">
+            <button class="pill" onclick="fillQuestion('Bosh o`grig`i uchun nima qilish kerak?')">Bosh og'rig'i</button>
+            <button class="pill" onclick="fillQuestion('Isitma va shamollashda qanday choralar?')">Isitma</button>
+            <button class="pill" onclick="fillQuestion('Qorin og`rig`i paytida nimalar yordam beradi?')">Qorin og'rig'i</button>
+            <button class="pill" onclick="fillQuestion('Qandli diabetda parhez qanday bo`lishi kerak?')">Diabet</button>
+            <button class="pill" onclick="fillQuestion('Meni oyog`im og`riyabdi qanday qilib og`riqni to`xtatishim mumkin?')">Oyoq Og'rig'i</button>
+          </div>
+          <div style="display:flex; gap:10px; width:100%;">
+            <input id="userInput" type="text" placeholder="Savolingizni yozing..." autocomplete="off" onkeypress="if(event.key==='Enter') sendChat()" />
+            <button id="sendBtn" class="send" onclick="sendChat()">Yuborish</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="side">
+        <div class="side-card">
+          <h4>Status</h4>
+          <p> biz MeDAi loyihasini ishlab chiqdik. Ushbu tizim foydalanuvchining shaxsiy ma’lumotlarini maxfiy saqlagan holda, kasalliklar bo‘yicha ishonchli va shaxsiylashtirilgan tavsiyalar beradi.</p>
+        </div>
+        <div class="side-card">
+          <h4>Ogohlantirish</h4>
+          <ul class="clean">
+            <li>AI tashxis qo‘ymaydi, retsept bermaydi.</li>
+            <li>Dorilar dozasini so‘ramang — umumiy yondashuv beriladi.</li>
+            <li>⚠️ Og‘ir holatda shifokorga murojaat qiling yoki 102 ga telefon qiling.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API_URL = "/chat";
+    const input = document.getElementById("userInput");
+    const sendBtn = document.getElementById("sendBtn");
+    const messages = document.getElementById("messages");
+
+    function fillQuestion(text) {
+      input.value = text;
+      input.focus();
+    }
+
+    function addMessage(text, sender) {
+      const div = document.createElement("div");
+      div.className = "bubble " + sender;
+      div.textContent = text;
+      messages.appendChild(div);
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    function showTyping() {
+      if (document.getElementById("typing")) return;
+      const wrap = document.createElement("div");
+      wrap.id = "typing";
+      wrap.className = "bubble bot";
+      wrap.innerHTML = '<div class="typing"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>';
+      messages.appendChild(wrap);
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    function hideTyping() {
+      const t = document.getElementById("typing");
+      if (t) t.remove();
+    }
+
+    async function sendChat() {
+      const text = input.value.trim();
+      if (!text) {
+        input.style.animation = "shake 0.5s";
+        setTimeout(() => (input.style.animation = ""), 500);
+        return;
+      }
+
+      addMessage(text, "user");
+      input.value = "";
+      sendBtn.disabled = true;
+      showTyping();
+
+      try {
+        const response = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message: text })
+        });
+
+        const data = await response.json().catch(() => ({}));
+        hideTyping();
+
+        if (!response.ok) {
+          throw new Error(data?.error || "Server xatolik");
+        }
+
+        if (data.success && data.reply) {
+          addMessage(data.reply, "bot");
+        } else if (data.error) {
+          addMessage(`⚠️ Xatolik: ${data.error}`, "error");
+        } else {
+          addMessage("Javob kelmadi. Qaytadan urinib ko'ring.", "error");
+        }
+      } catch (error) {
+        hideTyping();
+        console.error("❌ Xatolik:", error);
+        addMessage(
+          "⚠️ Server bilan bog'lanib bo'lmadi. GEMINI_API_KEY ni tekshiring va serverni qayta ishga tushiring (npm start).",
+          "error"
+        );
+      }
+
+      sendBtn.disabled = false;
+      input.focus();
+    }
+  </script>
+</body>
+</html>
